@@ -27,8 +27,11 @@ const caps = {
 
 mkdirSync(outputDir, { recursive: true });
 cpSync(join(repoRoot, "game"), join(outputDir, "game"), { recursive: true });
+// Only the screenshots themselves go across: placeholder dotfiles such as
+// .gitkeep stay in the repository and out of the grader's output folder.
 cpSync(join(repoRoot, "screenshots"), join(outputDir, "screenshots"), {
   recursive: true,
+  filter: (source) => !source.split(/[\\/]/).pop()?.startsWith("."),
 });
 
 try {

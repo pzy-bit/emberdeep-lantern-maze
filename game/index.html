@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emberdeep — Lantern Maze</title>
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<main id="shell">
+  <header id="hud">
+    <div class="brand"><span class="flame">◆</span> EMBERDEEP <small>lantern maze</small></div>
+    <div class="stat"><label>LEVEL</label><strong id="hud-level">1</strong></div>
+    <div class="stat"><label>TIME</label><strong id="hud-time">0:00</strong></div>
+    <div class="stat"><label>STEPS</label><strong id="hud-steps">0</strong></div>
+    <div class="stat gold"><label>◆ SHARDS</label><strong id="hud-shards">0 / 3</strong></div>
+    <div class="stat"><label>HEARTS</label><strong id="hud-hearts">♥♥♥</strong></div>
+    <div class="stat wide"><label>LANTERN OIL</label><div class="bar"><i id="hud-oil"></i></div></div>
+    <div class="stat"><label>FLARES</label><strong id="hud-flares">2</strong></div>
+    <div class="stat"><label>PICKS</label><strong id="hud-picks">1</strong></div>
+    <div class="stat"><label>SCORE</label><strong id="hud-score">0</strong></div>
+  </header>
+
+  <section id="stage">
+    <div id="board-wrap">
+      <canvas id="board" width="880" height="576"></canvas>
+      <div id="banner" class="hidden"></div>
+      <div id="overlay"></div>
+    </div>
+    <aside id="panel">
+      <h2>MAP <span>fills as you explore</span></h2>
+      <canvas id="minimap" width="288" height="168"></canvas>
+      <div id="objective">Collect every ◆ ember shard, then reach the glowing exit portal.</div>
+      <div id="shift-box">
+        <div class="shift-row"><span>⚙ Brass gates shift in</span><strong id="hud-shift">14s</strong></div>
+        <div class="bar brass"><i id="hud-shift-bar"></i></div>
+        <p>Shortcuts open and close. A closing gate never seals the only way out.</p>
+      </div>
+      <h3>HOW TO PLAY</h3>
+      <ul class="keys">
+        <li><b>WASD / ←↑↓→</b> move</li>
+        <li><b>Shift / Space</b> dash (burns oil)</li>
+        <li><b>Mouse</b> aim lantern beam</li>
+        <li><b>Click / F</b> throw a flare — lights &amp; stuns the Gloom</li>
+        <li><b>E</b> pick through a cracked wall</li>
+        <li><b>P</b> pause · <b>R</b> restart level · <b>M</b> mute</li>
+      </ul>
+      <div class="legend">
+        <span><i class="dot exit"></i>exit portal</span>
+        <span><i class="dot shard"></i>ember shard</span>
+        <span><i class="dot gloom"></i>the Gloom</span>
+        <span><i class="dot oil"></i>oil flask</span>
+      </div>
+      <div class="buttons">
+        <button id="btn-start" type="button">▶ Start run</button>
+        <button id="btn-pause" type="button">Pause</button>
+        <button id="btn-mute" type="button">Sound on</button>
+      </div>
+      <p id="best-line">Best score 0 · deepest level 1</p>
+    </aside>
+  </section>
+  <footer>Outrun the Gloom, spend oil wisely, and do not trust a shortcut to stay open.</footer>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
